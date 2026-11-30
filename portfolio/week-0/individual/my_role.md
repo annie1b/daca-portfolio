@@ -24,7 +24,8 @@ THis is the STEP-BY-STEP GUIDE to create teams shared database and tables:
      os TEXT NOT NULL,
      joined_date DATE DEFAULT CURRENT_DATE
    );
-10. Add your team members (replace [xxx] with real details):
+   
+9. Add your team members (replace [xxx] with real details):
 
 INSERT INTO team_members (name, role_week1, os)
    VALUES
@@ -32,12 +33,15 @@ INSERT INTO team_members (name, role_week1, os)
      ('[Name 2]', 'B: Data Processing', '[Win/Mac]'),
      ('[Name 3]', 'C: Visualization', '[Win/Mac]'),
      ('[Name 4]', 'D: Business Recommendation', '[Win/Mac]');
-12. Check the result:
+     
+10. Check the result:
     
     SELECT * FROM team_members;
-13. Also try:
+    
+12. Also try:
 
      SELECT name, role_week1 FROM team_members ORDER BY name;
-15. Take a screenshot of the result
-16. Invite team members to the project:
+    
+14. Take a screenshot of the result
+15. Invite team members to the project:
     Settings -> Team -> Invite member (email addresses)
