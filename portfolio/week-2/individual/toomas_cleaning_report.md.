@@ -1,1 +1,46 @@
+TOOMAS CLEANING REPORT (WEEK2)
 
+Question 1: How many rows are copies, and how many invoices are real? Add that the copies are not always exactly the same, 
+and the original is the row with the smallest id.
+
+Query:
+SELECT 
+(SELECT COUNT(*) - COUNT(distinct invoice_id) FROM sales) AS copies,
+(SELECT COUNT(*) FROM customers where email is NULL) AS customers,
+(SELECT COUNT(*) AS bad_dates FROM sales WHERE sale_date < '2020-01-01' or sale_date > '2025-02-28') AS wrong_dates;
+
+Result: 5116 copies
+What this tells Toomas: Our database has 15,234 rows but 5,116 of them are extra copies. We only have 10,118 real invoices.
+The copies are not entirely the same, since the id for every row is different in sales table.
+We must keep the original entry (the row with the smallest id) and delete rest of the extra copies in sales_test table.
+
+
+Question 2: How many customers have no email? What does this mean for Anna's emails?
+Query:
+SELECT 
+(SELECT COUNT(*) - COUNT(distinct invoice_id) FROM sales) AS copies,
+(SELECT COUNT(*) FROM customers where email is NULL) AS customers,
+(SELECT COUNT(*) AS bad_dates FROM sales WHERE sale_date < '2020-01-01' or sale_date > '2025-02-28') AS wrong_dates;
+
+Result: 380 missing emails
+What this tells Toomas: 380 out of 3,150 customers have no email address recorded (NULL). 
+We must leave these as NULL and never invent fake emails (like unknown@urbanstyle.ee), 
+because fake emails will get sent to marketing tools, cause email bounces, and ruin Anna's sender reputation."
+
+Question 3: How many spellings of city names are there, and how many real cities? How many dates are wrong?
+
+Query:
+SELECT 
+(SELECT COUNT(*) - COUNT(distinct invoice_id) FROM sales) AS copies,
+(SELECT COUNT(*) FROM customers where email is NULL) AS customers,
+(SELECT COUNT(*) AS bad_dates FROM sales WHERE sale_date < '2020-01-01' or sale_date > '2025-02-28') AS wrong_dates;
+
+Result: 50
+What this tells Toomas: Thera are 54 cities in database, but the actual count of cities is 12. 
+Extra spaces and mixed capital letters (like ' tallinn ' vs 'Tallinn') make SQL think we have many different cities, 
+even though UrbanStyle only has physical stores in Tallinn, Tartu, and Pärnu. Using INITCAP(TRIM(city)) fixes this cleanly. 
+Also, 50 transactions have impossible dates (before 2020 or in the future) caused by system clock errors that need correcting.
+
+Recommendation:
+Our raw data has three main issues: 5,116 duplicate sales rows, 380 missing customer emails, and 50 wrong sales dates. 
+The duplicates are our biggest financial risk because they fake our revenue figures, so we need to fix them first on sales_test.
