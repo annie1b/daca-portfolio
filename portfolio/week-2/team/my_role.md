@@ -8,12 +8,8 @@ Products table data findings:
 6. There is a total of 5 different category in products tables with no inconsistent categories(i.e. no category with different spelling or cases).
 
 
-Category
-Issues found
-Description
-Duplicate names
-?
-Same product name more than once
+Category                                             Issues found                                                    Description
+Duplicate names                                      12                                                              Same product name more than once
 NULL name/price
 ?
 Missing critical fields
