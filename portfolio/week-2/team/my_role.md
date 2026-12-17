@@ -8,6 +8,30 @@ Products table data findings:
 6. There is a total of 5 different category in products tables with no inconsistent categories(i.e. no category with different spelling or cases).
 
 
+Category
+Issues found
+Description
+Duplicate names
+?
+Same product name more than once
+NULL name/price
+?
+Missing critical fields
+Logical errors
+?
+Negative or extreme retail price
+Inconsistent categories
+?
+Same category in different spellings or cases
+NULL cost price/category
+?
+Missing classification
+TOTAL issues
+?
+ 
+
+
+
 Recommendation: The main issue in the products table is, it has the 12 duplicate product names out of 362 rows, with only 350 unique rows. 
 Toomas needs to clean the 12 duplicate product names first to maintain the product catalog with accurate and unique product data. 
  
