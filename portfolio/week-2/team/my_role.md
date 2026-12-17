@@ -7,6 +7,11 @@ Products table data findings:
 5. There are no products with negative retail price and extreme retail prices.
 6. There is a total of 5 different category in products tables with no inconsistent categories(i.e. no category with different spelling or cases).
 
+Major issues found:
+There are 2 major issues found in the products table:
+ 1. 12 duplicate product name out of 362 products.
+ 2. 18 NULL values in eco_certified field.
+
 
 Recommendation: The main issue in the products table is, it has the 12 duplicate product names out of 362 rows, with only 350 unique rows. 
 Toomas needs to clean the 12 duplicate product names first to maintain the product catalog with accurate and unique product data. 
