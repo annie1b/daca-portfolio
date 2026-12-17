@@ -12,12 +12,12 @@ Recommendation: The main issue in the products table is, it has the 12 duplicate
 Toomas needs to clean the 12 duplicate product names first to maintain the product catalog with accurate and unique product data. 
 
 QUALITY CHECK:
-☐ Test copy has been created (not the production table)
-☐ Duplicates and NULLs identified
-☐ The report contains concrete numbers
+1. Test copy has been created (not the production table).
+2. Duplicates and NULLs identified.
+3. The report contains concrete numbers
 
 Please find the Sql queries and the result in the link below:
-
+portfolio/week-2/team/week2_cleaning.sql
  
 Other findings:
 1. Missing values: 18 null values in eco_certified coulumn
